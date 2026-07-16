@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full m-0 p-0 overflow-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diseño Adaptable Inteligente</title>
+    <!-- Cargamos Tailwind CSS desde CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="h-full m-0 p-0 bg-white overflow-hidden">
+
+    <!-- 
+      CONTENEDOR PRINCIPAL
+      - Por defecto (móvil): 4 filas -> Nav/Fecha, Main/Aside, Texto Extra, Footer (grid-rows-[auto_1fr_auto_auto]).
+      - En Laptop (md:): 4 filas distintas -> Header, Nav/Fecha, Main/Aside, Footer (md:grid-rows-[auto_auto_1fr_auto]).
+      - Mantiene siempre las dos columnas (grid-cols-[2fr_1fr]).
+    -->
+    <div class="grid grid-cols-[2fr_1fr] grid-rows-[auto_1fr_auto_auto] md:grid-rows-[auto_auto_1fr_auto] h-screen w-full p-2 gap-2 box-border">
+        
+        <!-- HEADER 
+             - hidden: oculto en celulares.
+             - md:flex: visible únicamente en laptops y pantallas superiores.
+             - md:col-span-2: ocupa las dos columnas en laptop.
+        -->
+        <header class="hidden md:flex md:col-span-2 bg-[#ff6b6b] text-white justify-center items-center p-4 font-bold text-lg uppercase">
+            Header
+        </header>
+
+        <!-- NAV -->
+        <nav class="bg-[#fbc531] text-black flex justify-center items-center p-4 font-bold text-lg uppercase">
+            Nav
+        </nav>
+
+        <!-- CONTENEDOR FECHA -->
+        <div class="bg-[#2bcbba] flex justify-center items-center p-2">
+            <input type="date" id="fecha" class="border-none py-1.5 px-2 text-sm rounded-sm outline-none w-full max-w-[150px] md:max-w-[220px]">
+        </div>
+
+        <!-- TEXTO PRINCIPAL (MAIN)
+             - En móviles: fuente normal y minúsculas (segunda captura).
+             - md:uppercase md:font-bold: se transforma a mayúsculas y negrita en laptops (primera captura).
+        -->
+        <main class="bg-[#ffe8e8] text-black text-left text-sm md:text-base leading-relaxed p-4 overflow-y-auto md:uppercase md:font-bold">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Optio odio, culpa illum quibusdam, ipsum asperiores iusto nostrum unde pariatur eaque mollitia dolorem assumenda maxime amet velit omnis? Temporibus, nulla ex.
+        </main>
+
+        <!-- ASIDE -->
+        <aside class="bg-[#dcdde1] text-[#273c75] flex justify-center items-center p-4 font-bold text-lg uppercase">
+            Aside
+        </aside>
+
+        <!-- TEXTO EXTRA (SÓLO CELULAR)
+             - block: visible por defecto en móvil.
+             - md:hidden: se destruye/oculta por completo en laptops.
+        -->
+        <div class="block md:hidden col-span-2 bg-white text-black text-left text-sm py-2 px-1">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores nemo ab enim ipsum modi quo odit molestiae
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="col-span-2 bg-[#a55eea] text-black flex justify-center items-center p-4 font-bold text-lg uppercase">
+            Footer
+        </footer>
+    </div>
+
+</body>
+</html>
